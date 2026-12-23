@@ -27,4 +27,8 @@ window.bookingStatus=(id,s)=>{let b=data.bookings.find(x=>x.id===id);b.status=s;
 function renderProfile(){let u=user();$('profileInfo').innerHTML=`<p><b>Name:</b> ${esc(u.name)}</p><p><b>Username:</b> ${esc(u.username)}</p><p><b>Mobile:</b> ${esc(u.phone)}</p><p><b>Village:</b> ${esc(u.village)}</p><p><b>Role:</b> ${u.role}</p><p class="hint">Your account data in this demo is stored in this browser on this device only.</p>`}
 $('langBtn').onclick=()=>{lang=lang==='en'?'mr':'en';$('langBtn').textContent=lang==='en'?'मराठी':'English';toast(lang==='mr'?'मराठी आणि इंग्रजी मजकूर उपलब्ध आहे':'English and Marathi labels are available')};
 const old=localStorage.getItem(SESSION);if(old&&data.users.some(u=>u.username===old))current=old;render();
+window.addEventListener('storage',e=>{
+if(e.key===DB){data=JSON.parse(e.newValue||'{"users":[],"jobs":[],"bookings":[]}');render()}
+if(e.key===SESSION){current=e.newValue&&data.users.some(u=>u.username===e.newValue)?e.newValue:null;render()}
+});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));

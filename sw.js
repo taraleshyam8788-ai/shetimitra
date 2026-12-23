@@ -1,4 +1,4 @@
-const CACHE='shetimitra-v4';
+const CACHE='shetimitra-v5';
 const ASSETS=['./','./index.html','./styles.css','./app.js','./manifest.json','./icon.svg','./admin.html','./admin.js'];
 
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(asset=>new Request(new URL(asset,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
