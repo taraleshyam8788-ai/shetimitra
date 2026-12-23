@@ -13,7 +13,7 @@ This is a mobile-first Progressive Web App (PWA). It can be installed from Chrom
 - PWA install support
 
 ## Important MVP limitation
-The first version stores demo accounts, jobs and requests in the browser's local storage. Data is only on that device/browser; different phones will not see one another's posts. Do not use real personal data or rely on this for real bookings until a secure shared backend is connected. The demo password is stored locally and is NOT production-secure.
+This demo stores accounts, passwords, jobs and requests in browser local storage. Passwords are not securely authenticated or shared; data stays on that device/browser, and different phones will not see one another's posts. Never use real or reused passwords, real personal data, or rely on this for bookings until a secure shared backend is connected.
 
 ## Run in VS Code
 1. Extract the ZIP.
@@ -24,12 +24,8 @@ The first version stores demo accounts, jobs and requests in the browser's local
 6. Open an incognito window or another browser to create a Worker account. Note: localStorage is separate by browser, so this is only a UI/demo test. For same-browser role testing, log out and create another account.
 7. On Android, open the hosted HTTPS URL in Chrome → menu ⋮ → **Install app** or **Add to Home screen**.
 
-## Free hosting with GitHub Pages
-1. Create a GitHub repository named `shetimitra`.
-2. Upload all files from this folder to the repository root.
-3. In GitHub: Settings → Pages → Deploy from a branch → `main` → `/ (root)` → Save.
-4. Wait for the Pages URL, then open it on Android Chrome and install it.
-5. HTTPS is provided by GitHub Pages.
+## Live demo
+The app is hosted on GitHub Pages at https://taraleshyam8788-ai.github.io/shetimitra/. HTTPS is enabled. Commits pushed to the `main` branch are published automatically.
 
 ## Before real village-wide use: connect a shared backend
 Use Supabase free tier:
