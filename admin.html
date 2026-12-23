@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176b3a"><meta name="description" content="Local demo management dashboard for ShetiMitra.">
+<link rel="stylesheet" href="styles.css">
+<title>ShetiMitra | Manager dashboard</title>
+</head>
+<body>
+<header class="topbar"><a class="brand brand-link" href="./"><span class="logo">🌱</span><div><b>ShetiMitra</b><small>Manager dashboard</small></div></a><a class="ghost" href="./">Open app</a></header>
+<main class="admin-main">
+<section class="hero"><div><span class="eyebrow">LOCAL DEMO TOOLS</span><h1>Community manager</h1><p>Review demo farmers, workers, jobs and requests saved in this browser.</p></div><div class="hero-art" aria-hidden="true">🛠️</div></section>
+<aside class="panel admin-warning"><b>Demo dashboard only</b><p>This page has no admin login and only manages this browser's local data. Do not store real user or personal information here. It does not manage accounts on other devices.</p></aside>
+<section class="admin-metrics" aria-label="Community summary">
+<article class="panel metric"><small>Farmers</small><strong id="farmerCount">0</strong></article>
+<article class="panel metric"><small>Workers</small><strong id="workerCount">0</strong></article>
+<article class="panel metric"><small>Available workers</small><strong id="availableCount">0</strong></article>
+<article class="panel metric"><small>Open jobs</small><strong id="openJobCount">0</strong></article>
+<article class="panel metric"><small>Pending requests</small><strong id="pendingCount">0</strong></article>
+</section>
+<section class="admin-section">
+<div class="section-head admin-section-head"><div><h2>Farmers and workers</h2><p id="peopleSummary">People saved in this browser.</p></div><div class="admin-filters"><input id="peopleSearch" class="search" type="search" placeholder="Search name, username, village"><select id="roleFilter" aria-label="Filter by role"><option value="all">All roles</option><option value="farmer">Farmers</option><option value="worker">Workers</option></select></div></div>
+<div id="peopleList" class="admin-list" aria-live="polite"></div>
+</section>
+<section class="admin-section">
+<div class="section-head admin-section-head"><div><h2>Job posts</h2><p>Close or reopen a demo job.</p></div><input id="jobSearch" class="search" type="search" placeholder="Search jobs, village, farmer"></div>
+<div id="jobList" class="admin-list" aria-live="polite"></div>
+</section>
+<section class="admin-section">
+<div class="section-head admin-section-head"><div><h2>Worker requests</h2><p>Review job applications and direct worker requests.</p></div><select id="requestFilter" aria-label="Filter requests"><option value="all">All requests</option><option value="Requested">Pending</option><option value="Accepted">Accepted</option><option value="Declined">Declined</option></select></div>
+<div id="requestList" class="admin-list" aria-live="polite"></div>
+</section>
+<div id="adminToast" class="toast hidden" role="status"></div>
+</main>
+<footer>ShetiMitra • Local demo manager • <a class="footer-link" href="./">Back to app</a></footer>
+<script src="admin.js"></script>
+</body>
+</html>

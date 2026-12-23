@@ -27,6 +27,9 @@ This demo stores accounts, passwords, jobs and requests in browser local storage
 ## Live demo
 The app is hosted on GitHub Pages at https://taraleshyam8788-ai.github.io/shetimitra/. HTTPS is enabled. Commits pushed to the `main` branch are published automatically.
 
+## Local demo manager
+The browser-local management dashboard is available at https://taraleshyam8788-ai.github.io/shetimitra/admin.html. It can filter farmers and workers, change worker availability, close/reopen jobs, and review requests. It has no admin authentication and only manages local browser data; do not use it for real accounts or personal information.
+
 ## Before real village-wide use: connect a shared backend
 Use Supabase free tier:
 1. Create a project at https://supabase.com.
