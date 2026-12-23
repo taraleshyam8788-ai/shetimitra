@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176b3a"><meta name="description" content="ShetiMitra connects farmers and agricultural workers.">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css">
+<title>ShetiMitra | शेतिमित्र</title>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="logo">🌱</span><div><b>ShetiMitra</b><small>शेतकरी आणि कामगार जोडणारे व्यासपीठ</small></div></div><button id="langBtn" class="ghost">मराठी</button></header>
+<main id="app"><section class="hero"><div><span class="eyebrow">FARMING COMMUNITY • शेती समुदाय</span><h1>काम शोधा. कामगार मिळवा.</h1><p>Find trusted farm workers and local agricultural jobs in your village.</p></div><div class="hero-art">🌾</div></section>
+<section id="auth" class="panel auth-panel"><div class="tabs"><button class="tab active" data-tab="login">Login / लॉगिन</button><button class="tab" data-tab="register">Create account / खाते</button></div>
+<form id="loginForm"><label>Username / युजरनेम<input id="loginUser" required autocomplete="username" placeholder="e.g. ram123"></label><label>Password / पासवर्ड<input id="loginPass" required type="password" minlength="6" placeholder="At least 6 characters"></label><button class="primary full">Login</button></form>
+<form id="registerForm" class="hidden"><label>Your name / नाव<input id="regName" required placeholder="Full name"></label><label>Username / युजरनेम<input id="regUser" required minlength="3" placeholder="Choose username"></label><label>Password / पासवर्ड<input id="regPass" required type="password" minlength="6" placeholder="At least 6 characters"></label><label>Mobile / मोबाईल<input id="regPhone" inputmode="tel" pattern="[0-9+ ]{10,15}" required placeholder="Mobile number"></label><label>Village / गाव<input id="regVillage" required placeholder="e.g. Wankhed"></label><label>I'm a / मी आहे<select id="regRole"><option value="farmer">Farmer / शेतकरी</option><option value="worker">Worker / कामगार</option></select></label><button class="primary full">Create account</button></form><p class="hint">Demo mode: accounts are saved on this device. For real multi-device use, connect Supabase as described in README.</p></section>
+<section id="dashboard" class="hidden">
+<div class="welcome panel"><div><span class="eyebrow">WELCOME BACK</span><h2 id="welcomeName"></h2><p id="welcomeMeta"></p></div><button id="logout" class="outline">Logout</button></div>
+<div class="tabs role-tabs"><button class="tab active" data-view="discover">Find work / काम शोधा</button><button class="tab" data-view="myjobs">My posts / माझ्या नोंदी</button><button class="tab" data-view="profile">Profile / प्रोफाइल</button></div>
+<section id="discoverView">
+<div id="farmerTools" class="panel hidden"><h3>Post a farm job / काम पोस्ट करा</h3><form id="jobForm" class="form-grid"><label>Work type / कामाचा प्रकार<input id="jobType" required placeholder="Soybean harvesting"></label><label>Village / गाव<input id="jobVillage" required></label><label>Work date / तारीख<input id="jobDate" type="date" required></label><label>Workers needed / कामगार संख्या<input id="jobCount" type="number" min="1" max="100" value="3" required></label><label>Daily wage (₹) / रोजंदारी<input id="jobWage" type="number" min="1" required placeholder="400"></label><label>Details / माहिती<input id="jobDetails" placeholder="Start time, food, etc."></label><button class="primary full span">Publish job</button></form></div>
+<div id="workerTools" class="panel hidden"><h3>My availability / माझी उपलब्धता</h3><div class="availability"><div><b>Available for work</b><small>Turn this on when you can accept work.</small></div><label class="switch"><input id="availability" type="checkbox"><span></span></label></div><label>Work types / कामाचे प्रकार<input id="workerSkills" placeholder="Harvesting, sowing, weeding"></label><label>Expected daily wage / अपेक्षित रोजंदारी<input id="workerWage" type="number" min="1" placeholder="400"></label><button id="saveWorker" class="primary">Save availability</button></div>
+<div class="section-head"><div><h3 id="listTitle">Workers near you</h3><p id="listSubtitle">Browse local opportunities and people.</p></div><input id="search" class="search" placeholder="Search village / शोधा"></div>
+<div id="results" class="cards"></div>
+</section>
+<section id="myjobsView" class="hidden"><h3>My activity / माझी कामे</h3><div id="myActivity" class="cards"></div></section>
+<section id="profileView" class="hidden"><div class="panel"><h3>My profile / माझे प्रोफाइल</h3><div id="profileInfo"></div></div></section>
+</section>
+<div id="toast" role="status" class="toast hidden"></div>
+</main><footer>ShetiMitra • Made for village communities 🌱</footer>
+<script src="app.js"></script></body></html>

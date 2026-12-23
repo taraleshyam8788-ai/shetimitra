@@ -1,0 +1,17 @@
+{
+  "name": "ShetiMitra",
+  "short_name": "ShetiMitra",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f8f5",
+  "theme_color": "#176b3a",
+  "description": "Farmer and worker matching app",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
